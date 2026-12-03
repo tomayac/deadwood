@@ -1,0 +1,168 @@
+<!doctype html>
+<!--
+  Copyright 2026 Thomas Steiner
+  SPDX-License-Identifier: Apache-2.0
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src * data: blob:; connect-src *; base-uri 'none'; form-action 'self'"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <title>Deadwood · Clear out the Mastodon accounts you follow</title>
+    <meta
+      name="description"
+      content="Find the dormant, moved, and vanished Mastodon accounts you follow, and unfollow them in bulk."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="js/app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <h1><img src="icon.svg" alt="" width="36" height="36" /> Deadwood</h1>
+      <p class="tagline">
+        Find the dormant, moved, and vanished Mastodon accounts you follow, and
+        unfollow them in bulk.
+      </p>
+    </header>
+
+    <main>
+      <section id="start" hidden>
+        <form id="login-form" class="card">
+          <label for="handle">Your handle or server</label>
+          <input
+            id="handle"
+            name="handle"
+            type="text"
+            inputmode="email"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="@you@mastodon.social"
+            required
+          />
+          <div class="buttons">
+            <button type="submit" value="login" class="primary">Sign in</button>
+            <button type="submit" value="look">Look without signing in</button>
+          </div>
+          <p id="start-error" class="error" role="alert" hidden></p>
+        </form>
+
+        <div class="explain">
+          <h2>Checks</h2>
+          <ul>
+            <li>
+              <strong>Dormant:</strong> no posts in the period you choose, from
+              one month to two years.
+            </li>
+            <li>
+              <strong>Never posted:</strong> accounts with no posts at all.
+            </li>
+            <li>
+              <strong>Moved:</strong> accounts that now point to a new one, with
+              a button to follow the new account.
+            </li>
+            <li>
+              <strong>Server down:</strong> Deadwood contacts every server
+              directly and flags the ones that no longer respond.
+            </li>
+            <li>
+              <strong>Account gone:</strong> accounts their own server reports
+              as deleted or suspended.
+            </li>
+            <li>
+              <strong>Out of sync:</strong> people who still post on their
+              server while your server stopped receiving it, a sign of a broken
+              follow.
+            </li>
+          </ul>
+          <h2>Privacy</h2>
+          <p>
+            Deadwood runs entirely in your browser and has no server of its own.
+            Your sign-in token stays in this browser and only ever goes to your
+            own server. Signing out revokes it. Deadwood asks only for
+            permission to read your follows and to follow or unfollow.
+          </p>
+        </div>
+      </section>
+
+      <section id="app" hidden>
+        <div class="owner card">
+          <img id="me-avatar" class="avatar" alt="" width="56" height="56" />
+          <div class="owner-text">
+            <div id="me-name" class="owner-name"></div>
+            <div id="me-info" class="owner-info"></div>
+            <div id="mode" class="owner-mode"></div>
+          </div>
+          <div class="owner-actions">
+            <button id="recheck" class="small" disabled>
+              Re-check servers
+            </button>
+            <button id="reload" class="small">Reload</button>
+            <button id="sign-out" class="small">Sign out</button>
+          </div>
+        </div>
+
+        <p id="progress" class="progress" role="status" aria-live="polite"></p>
+
+        <div class="controls">
+          <div id="chips" class="chips" aria-label="Filter"></div>
+          <div class="fields">
+            <label
+              >Dormant after
+              <select id="threshold"></select>
+            </label>
+            <label
+              >Sort
+              <select id="sort"></select>
+            </label>
+            <input
+              id="search"
+              type="search"
+              placeholder="Search names and handles"
+              aria-label="Search names and handles"
+            />
+          </div>
+        </div>
+
+        <ul id="list" class="list"></ul>
+        <p id="empty" class="empty" hidden>Nothing to show here.</p>
+
+        <div class="bulk" role="toolbar" aria-label="Selection">
+          <span id="bulk-count" class="bulk-count">None selected</span>
+          <button id="select-all" class="small">Select all shown</button>
+          <button id="clear" class="small">Clear</button>
+          <button id="export" class="small">Export shown</button>
+          <button id="unfollow" class="danger">Unfollow</button>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="confirm">
+      <form method="dialog">
+        <h2 id="confirm-title">Unfollow?</h2>
+        <ul id="confirm-list" class="confirm-list"></ul>
+        <label class="check">
+          <input id="backup" type="checkbox" checked />
+          <span
+            >Download a backup first. To undo, import it on your server under
+            Preferences → Import and export → Import, as a following list.</span
+          >
+        </label>
+        <div class="buttons end">
+          <button value="cancel">Cancel</button>
+          <button value="ok" class="danger">Unfollow</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer>
+      <a href="https://github.com/tomayac/deadwood">Source on GitHub</a> ·
+      Apache 2.0 license
+    </footer>
+  </body>
+</html>

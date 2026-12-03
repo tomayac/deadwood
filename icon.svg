@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Copyright 2026 Thomas Steiner. SPDX-License-Identifier: Apache-2.0 -->
+  <path d="M22 24 17 12" stroke="#8a5a33" stroke-width="4" stroke-linecap="round"/>
+  <path d="M19 17 13 15" stroke="#8a5a33" stroke-width="3" stroke-linecap="round"/>
+  <rect x="5" y="22" width="46" height="24" rx="5" fill="#8a5a33"/>
+  <path d="M13 29h17M11 39h25" stroke="#6b4325" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="51" cy="34" rx="9" ry="12" fill="#e0aa70"/>
+  <ellipse cx="51" cy="34" rx="5.5" ry="7.5" fill="none" stroke="#a8713f" stroke-width="2"/>
+  <circle cx="51" cy="34" r="2" fill="#a8713f"/>
+</svg>
